@@ -5,22 +5,33 @@ I am currently writing a project in C++11. While studying the language I've read
 Let's say I have the following two entities.
 ```cpp 
 class BaseClass = virtual;
-class DerivedClass : public BaseClass;
+class DerivedClassA : public BaseClass;
+class DerivedClassB : public BaseClass;
 ```
 Followed by :
 ```cpp
-class ClassA {
+class ClassC {
 public:
      BaseClass* class_instance;
-     ClassA(BaseClass& class_instance); 
+     ClassC(BaseClass& class_instance); 
 }
 ```
-With the following driver:
+With the following two drivers:
 ```cpp
 int main(){
-    DerivedClass class_instance;
-    ClassA class_A_instance (class_instance);
+    DerivedClassA class_instance;
+    ClassC class_C_instance (class_instance);
     DO STUFF
 }
 ```
+```cpp
+int main(){
+    DerivedClassB class_instance;
+    ClassC class_C_instance (class_instance);
+    DO STUFF
+}
+```
+
+Now I don't use `shared_ptrs` because I don't dynamically allocate my class, because I know my class at compile times, however `ClassC`on
+
 &#x200B;
