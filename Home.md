@@ -4,7 +4,7 @@ I am currently writing a project in C++11. While studying the language I've read
 
 Let's say I have the following two entities.
 ```cpp 
-class BaseClass = pure virtual;
+class BaseClass = virtual;
 class DerivedClass : public BaseClass;
 ```
 Followed by :
@@ -15,6 +15,12 @@ public:
      ClassA(BaseClass& class_instance); 
 }
 ```
-
-
+With the following driver:
+```cpp
+int main(){
+    DerivedClass class_instance;
+    ClassA class_A_instance (class_instance);
+    DO STUFF
+}
+```
 &#x200B;
