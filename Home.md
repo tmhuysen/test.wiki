@@ -32,6 +32,19 @@ int main(){
 }
 ```
 
-Now I don't use `shared_ptrs` because I don't dynamically allocate my class, because I know my class at compile times, however `ClassC`on
+Now I don't use `shared_ptr` because I don't dynamically allocate my class, because I know my class at compile times, I don't use a reference because I don't want to prevent the ability to create a `ClassC` member variable in a different class. 
 
+If I were to write a driver:
+```cpp
+int main(){
+    shared_ptr<BaseClass> class_instance_ptr;
+    if (x) {
+        class_instance_ptr = share_ptr<BaseClass>(new DerivedClassA())
+    } else {
+        class_instance_ptr = share_ptr<BaseClass>(new DerivedClassB())
+    ClassC class_C_instance (class_instance);
+    DO STUFF
+}
+```
+Here I see the use for shared_ptr for the driver, but I still don't really see an issue with a regular pointer in my `ClassC` and If I were to use a shared_ptr in ClassC then I would not be able to assign an non-dynamically instantiated derived object.
 &#x200B;
